@@ -1,0 +1,35 @@
+{
+  "name": "@pos/ecosystem-core",
+  "version": "1.0.0",
+  "private": false,
+  "license": "AGPL-3.0",
+  "type": "module",
+  "description": "Shared Supabase auth, profile sync, QR sign-in, and Home Server discovery client for the Power of Simple app ecosystem.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ryandezall-afk/ecosystem-core.git"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
