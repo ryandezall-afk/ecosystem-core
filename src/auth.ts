@@ -146,10 +146,10 @@ export async function signIn(
 ): Promise<{ session: Session | null; user: User | null }> {
   const supabase = requireEcosystemClient();
   const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
+    email: email.trim().toLowerCase(),
     password,
   });
-  if (error) throw new Error(error.message);
+  if (error) throw error;
   return { session: data.session, user: data.user };
 }
 
@@ -160,11 +160,11 @@ export async function signUp(
 ): Promise<{ session: Session | null; user: User | null }> {
   const supabase = requireEcosystemClient();
   const { data, error } = await supabase.auth.signUp({
-    email: email.trim(),
+    email: email.trim().toLowerCase(),
     password,
     options: metadata ? { data: metadata } : undefined,
   });
-  if (error) throw new Error(error.message);
+  if (error) throw error;
   return { session: data.session, user: data.user };
 }
 
